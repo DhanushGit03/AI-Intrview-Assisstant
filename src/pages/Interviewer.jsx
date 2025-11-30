@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import CandidateTable from "../components/CandidateTable";
-import { Modal, Button, Input } from "antd";
 import { removeCandidate } from "../redux/candidateSlice";
 
 export default function Interviewer() {
@@ -27,60 +26,68 @@ export default function Interviewer() {
 
   return (
     <div>
-      <h2>Interviewer Dashboard</h2>
-      <div style={{ marginBottom: 12, display: "flex", gap: 8 }}>
-        <Input.Search
+      <h2 className="text-xl font-semibold mb-3">Interviewer Dashboard</h2>
+      <div className="mb-3 flex gap-2">
+        <input
+          type="text"
           placeholder="Search by name or email"
-          onSearch={setQuery}
-          enterButton
+          className="w-full max-w-sm rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
         />
       </div>
 
       <CandidateTable data={filtered} onSelect={(c) => setSelected(c)} />
 
-      <Modal
-        open={!!selected}
-        onCancel={() => setSelected(null)}
-        footer={null}
-        title={selected?.name}
-      >
-        {selected && (
-          <div>
-            <p>
-              <b>Email:</b> {selected.email}
-            </p>
-            <p>
-              <b>Phone:</b> {selected.phone}
-            </p>
-            <p>
-              <b>Score:</b> {selected.score || 0}
-            </p>
-            <p>
-              <b>Summary:</b> {selected.summary}
-            </p>
-            <div style={{ marginTop: 12 }}>
-              <h4>Q & A</h4>
-              {(selected.answers || []).map((a, i) => (
-                <div
-                  key={i}
-                  style={{ padding: 8, borderBottom: "1px solid #eee" }}
-                >
-                  <div>
-                    <b>Q{i + 1}:</b> {a.question}
-                  </div>
-                  <div>
-                    <b>A:</b> {a.answer}
-                  </div>
-                  <div>
-                    <b>Score:</b> {a.score}
-                  </div>
-                </div>
-              ))}
+      {selected && (
+        <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/40">
+          <div className="w-full max-w-xl rounded-lg bg-white shadow-lg">
+            <div className="flex items-center justify-between border-b px-4 py-3">
+              <h3 className="text-lg font-semibold">{selected.name}</h3>
+              <button
+                className="text-gray-500 hover:text-gray-700"
+                onClick={() => setSelected(null)}
+              >
+                ✕
+              </button>
             </div>
-            {/* Delete button removed to keep all interview data safe and undeletable */}
+            <div className="px-4 py-3 text-sm text-gray-800 max-h-[70vh] overflow-y-auto">
+              <p>
+                <b>Email:</b> {selected.email}
+              </p>
+              <p>
+                <b>Phone:</b> {selected.phone}
+              </p>
+              <p>
+                <b>Score:</b> {selected.score || 0}
+              </p>
+              <p>
+                <b>Summary:</b> {selected.summary}
+              </p>
+              <div className="mt-3">
+                <h4 className="font-semibold mb-1">Q &amp; A</h4>
+                {(selected.answers || []).map((a, i) => (
+                  <div
+                    key={i}
+                    className="border-b border-gray-200 py-2 text-sm"
+                  >
+                    <div className="font-medium">
+                      Q{i + 1}:{" "}
+                      <span className="font-normal">{a.question}</span>
+                    </div>
+                    <div className="mt-1">
+                      <b>A:</b> {a.answer}
+                    </div>
+                    <div className="mt-1">
+                      <b>Score:</b> {a.score}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-        )}
-      </Modal>
+        </div>
+      )}
     </div>
   );
 }

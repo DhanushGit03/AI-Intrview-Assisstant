@@ -4,7 +4,6 @@ import App from "./App";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 import { store, persistor } from "./redux/store";
-import "antd/dist/reset.css";
 import "./styles.css";
 
 createRoot(document.getElementById("root")).render(
@@ -13,4 +12,4 @@ createRoot(document.getElementById("root")).render(
       <App />
     </PersistGate>
   </Provider>
-); 
+);

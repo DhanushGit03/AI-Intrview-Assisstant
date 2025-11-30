@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { Input, Button, Progress } from "antd";
 
 /**
  * ChatBox props:
@@ -8,7 +7,12 @@ import { Input, Button, Progress } from "antd";
  * - currentIndex, totalQuestions
  * - initialTimeLeft (optional)
  */
-export default function ChatBox({ question, onSubmit, currentIndex, totalQuestions }) {
+export default function ChatBox({
+  question,
+  onSubmit,
+  currentIndex,
+  totalQuestions,
+}) {
   const levelTimes = { easy: 20, medium: 60, hard: 120 };
   const [answer, setAnswer] = useState("");
   const [timeLeft, setTimeLeft] = useState(levelTimes[question.level] || 30);
@@ -29,29 +33,56 @@ export default function ChatBox({ question, onSubmit, currentIndex, totalQuestio
   }, [timeLeft]);
 
   const handleSubmit = (auto = false) => {
-    const payload = answer.trim() || (auto ? "(auto-submitted: no answer)" : "");
+    const payload =
+      answer.trim() || (auto ? "(auto-submitted: no answer)" : "");
     onSubmit(payload);
   };
 
-  const percent = Math.round((timeLeft / (levelTimes[question.level] || 30)) * 100);
+  const percent = Math.round(
+    (timeLeft / (levelTimes[question.level] || 30)) * 100
+  );
 
   return (
     <div className="chat-box">
-      <div className="question">Question {currentIndex + 1}/{totalQuestions} — ({question.level.toUpperCase()})</div>
-      <div style={{ marginBottom: 12 }}>{question.question}</div>
+      <div className="question">
+        Question {currentIndex + 1}/{totalQuestions} — (
+        {question.level.toUpperCase()})
+      </div>
+      <div className="mb-3 text-sm text-gray-800">{question.question}</div>
 
-      <Input.TextArea rows={6} value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder="Write your answer here..." />
+      <textarea
+        rows={6}
+        value={answer}
+        onChange={(e) => setAnswer(e.target.value)}
+        placeholder="Write your answer here..."
+        className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
 
-      <div style={{ marginTop: 12, display: "flex", alignItems: "center", gap: 12 }}>
-        <div style={{ flex: 1 }}>
-          <Progress percent={percent} showInfo />
+      <div className="mt-3 flex items-center gap-3">
+        <div className="flex-1 h-2 rounded-full bg-gray-200 overflow-hidden">
+          <div
+            className="h-full bg-blue-500 transition-all"
+            style={{ width: `${percent}%` }}
+          />
         </div>
-        <div style={{ minWidth: 80, textAlign: "right" }}>{timeLeft}s</div>
+        <div className="min-w-[80px] text-right text-sm font-medium">
+          {timeLeft}s
+        </div>
       </div>
 
-      <div style={{ marginTop: 12, display: "flex", gap: 8 }}>
-        <Button type="primary" onClick={() => handleSubmit(false)}>Submit</Button>
-        <Button onClick={() => { setAnswer(""); }}>Clear</Button>
+      <div className="mt-3 flex gap-2">
+        <button
+          className="px-4 py-2 text-sm rounded-md bg-blue-600 text-white hover:bg-blue-700"
+          onClick={() => handleSubmit(false)}
+        >
+          Submit
+        </button>
+        <button
+          className="px-4 py-2 text-sm rounded-md border border-gray-300 hover:bg-gray-100"
+          onClick={() => setAnswer("")}
+        >
+          Clear
+        </button>
       </div>
     </div>
   );

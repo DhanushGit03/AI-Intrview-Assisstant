@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { Tabs } from "antd";
 import Interviewee from "./pages/Interviewee";
 import Interviewer from "./pages/Interviewer";
 import WelcomeBackModal from "./components/WelcomeBackModal";
@@ -34,17 +33,27 @@ export default function App() {
   }
 
   return (
-    <div
-      style={{
-        maxWidth: 1000,
-        margin: "20px auto",
-        background: "#fff",
-        padding: 20,
-        borderRadius: 8,
-      }}
-    >
-      <h1 style={{ textAlign: "center" }}>AI Interview Assistant</h1>
-      <Tabs activeKey={activeKey} onChange={setActiveKey} items={tabItems} />
+    <div className="max-w-4xl mx-auto mt-6 bg-white rounded-lg shadow p-5">
+      <h1 className="text-2xl font-bold text-center mb-4">
+        AI Interview Assistant
+      </h1>
+      <div className="border-b border-gray-200 mb-4 flex gap-4">
+        {tabItems.map((tab) => (
+          <button
+            key={tab.key}
+            onClick={() => setActiveKey(tab.key)}
+            className={
+              "py-2 px-4 text-sm font-medium border-b-2 -mb-px transition-colors " +
+              (activeKey === tab.key
+                ? "border-blue-600 text-blue-600"
+                : "border-transparent text-gray-600 hover:text-blue-600 hover:border-blue-300")
+            }
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+      <div>{tabItems.find((t) => t.key === activeKey)?.children}</div>
       <WelcomeBackModal
         open={showWelcome}
         onClose={() => setShowWelcome(false)}
